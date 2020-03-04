@@ -1,5 +1,29 @@
 
 $(document).ready(function(){
+    
+    emailjs.init("user_j5OORZDbeEjEtaHOrMITr")
+    $('.submit-btn').click(()=>{
+    
+        var template_params = {
+           "from_name": $("#id_first_name").val(),
+           "message": $("#id_message").val(),
+           "email": $("#id_email").val()
+        }
+
+        var service_id = "default_service"
+        var template_id = "template_qtfcDV7L"
+        emailjs.send(service_id, template_id, template_params).then(()=>{
+            alert("Email sent. We will contact you soon.")
+            $("#id_first_name").val("")
+            $("#id_message").val("")
+            $("#id_email").val("")
+        },err=>{
+           alert("Send email failed!\r\n Response:\n " + JSON.stringify(err))
+        })
+
+    })
+    
+
 	"use strict";
 
 	var window_width 	 = $(window).width(),
@@ -49,9 +73,5 @@ $(document).ready(function(){
     });
 
 
-    $(document).ready(function() {
-        $('#mc_embed_signup').find('form').ajaxChimp();
-    });      
-    // -------   Mail Send ajax
 
  });
